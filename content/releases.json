@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "title": "Friend Zone Cowboy",
+      "artist": "Alex Irvine",
+      "kind": "Track",
+      "year": 2026,
+      "cover": "/img/covers/friend-zone-cowboy-2.jpg",
+      "link": "https://alexirvine.bandcamp.com/track/friend-zone-cowboy-2",
+      "player": "track=1586240538"
+    },
+    {
       "title": "In Your Arms (Kate Bush Remix)",
       "artist": "Alex Irvine",
       "kind": "Track",

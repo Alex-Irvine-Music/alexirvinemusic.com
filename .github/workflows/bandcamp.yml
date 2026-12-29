@@ -1,0 +1,52 @@
+name: Bandcamp releases
+
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+  # Try the script against the real Bandcamp, without saving, whenever it changes.
+  pull_request:
+    paths: [.github/workflows/bandcamp.yml, .github/scripts/bandcamp.mjs]
+
+permissions: {}
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node .github/scripts/bandcamp.mjs --dry-run
+
+  update:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency: bandcamp
+    permissions:
+      actions: write
+      contents: write
+      pages: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # GitHub switches off schedules after 60 days without a commit. Enabling the workflow again resets that.
+      - run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/bandcamp.yml/enable"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: node .github/scripts/bandcamp.mjs
+      - name: Publish
+        run: |
+          git add content img/covers
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update releases from Bandcamp"
+          git pull --rebase
+          git push
+          # A push from a workflow doesn't start a Pages build, so ask for one.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
