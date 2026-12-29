@@ -9,7 +9,7 @@ Go to [alexirvinemusic.com/admin](https://alexirvinemusic.com/admin/) and log in
 | Form | What it changes |
 |---|---|
 | Page sections | The sections of the page: their order, headings, text, pictures, buttons and backgrounds |
-| Tour dates | Shows |
+| Tour dates | Upcoming and previous shows. Each one moves to Previous by itself the day after it happens |
 | Music | Releases |
 | Videos | YouTube videos |
 | Name, menu and footer | The site name, top bar, extra menu links, social links, footer, and how the site appears in Google and shared links |
