@@ -14,7 +14,7 @@
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="img/icon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/site.css?v=2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -39,7 +39,7 @@
     <section class="hero">
       <div>
         <h1>Alex Irvine</h1>
-        <p>New track: <strong id="latest-title">listen on Bandcamp</strong></p>
+        <p><span id="latest-kind">New music</span>: <strong id="latest-title">listen on Bandcamp</strong></p>
         <div class="actions">
           <button class="button solid" id="latest-play" type="button">Play it</button>
           <a class="button" id="latest-link" href="https://alexirvine.bandcamp.com/">Get it on Bandcamp</a>
@@ -48,9 +48,9 @@
       <div class="record"><div class="disc"></div><div id="sleeve"></div></div>
     </section>
 
-    <section class="next">
-      <h2>Safe As Oat Milk</h2>
-      <p>The new 10-track album, coming in 2027.</p>
+    <section class="next" id="banner" hidden>
+      <h2></h2>
+      <p></p>
     </section>
 
     <section id="music">
@@ -68,10 +68,9 @@
       <ul id="shows"></ul>
     </section>
 
-    <section id="video">
+    <section id="video" hidden>
       <h2>Video</h2>
-      <iframe class="video" src="https://www.youtube-nocookie.com/embed/71I_ERcQeBY" title="Alex Irvine - The Fade Out (Starring Mr Polianskii)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-      <h3>The Fade Out (Starring Mr Polianskii)</h3>
+      <div id="videos"></div>
     </section>
 
     <section class="watch">
@@ -80,12 +79,11 @@
     </section>
 
     <section class="about" id="about">
-      <div class="portrait"><img src="img/alex-irvine.jpg" alt="Alex Irvine" loading="lazy"></div>
+      <div class="portrait"><img id="photo" alt="Alex Irvine"></div>
       <div>
         <h2>About</h2>
-        <p>Alex Irvine is a songwriter, producer and multi-instrumentalist from Norwich, England.</p>
-        <p>The music here also includes releases under the names Mercy Giants and Xarnda.</p>
-        <a class="button" href="mailto:xarnda@gmail.com">Email Alex</a>
+        <div id="about-text"></div>
+        <a class="button" id="email" hidden>Email Alex</a>
       </div>
     </section>
   </main>
@@ -105,7 +103,6 @@
     <button id="close" type="button">Close</button>
   </div>
 
-  <script src="js/data.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=2" type="module"></script>
 </body>
 </html>
