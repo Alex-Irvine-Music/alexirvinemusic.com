@@ -1,10 +1,19 @@
 # alexirvinemusic.com
 
-The website for Alex Irvine. Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from the `main` branch.
+The website for Alex Irvine, served by GitHub Pages from the `main` branch.
 
-## Editing the content
+## Editing the site
 
-Go to [alexirvinemusic.com/admin](https://alexirvinemusic.com/admin/) and log in. Tour dates, music, videos, the about text, the red banner, the contact email and the shop link can all be changed there. Saving publishes the change, usually within a couple of minutes.
+Go to [alexirvinemusic.com/admin](https://alexirvinemusic.com/admin/) and log in. Saving a form publishes the change, usually within a couple of minutes.
+
+| Form | What it changes |
+|---|---|
+| Page sections | The sections of the page: their order, headings, text, pictures, buttons and backgrounds |
+| Tour dates | Shows |
+| Music | Releases |
+| Videos | YouTube videos |
+| Name, menu and footer | The site name, top bar, extra menu links, social links, footer, and how the site appears in Google and shared links |
+| Colours and font | The five colours, the heading font and capitals |
 
 The forms run on [Pages CMS](https://pagescms.org), which saves to the JSON files in `content` and the pictures in `img`. `.pages.yml` describes the forms. Every save is a commit, so any change can be undone from the repository's history.
 
@@ -12,8 +21,10 @@ People log in with an emailed code. To add or remove someone, open the project i
 
 ## Working on the code
 
-Run `python3 -m http.server` in this folder and open http://localhost:8000. Opening `index.html` directly won't load the content.
+GitHub Pages builds the site with Jekyll 3.10, which fills `index.html` from the files in `content`. To preview it, run `gem install jekyll:3.10.0 kramdown-parser-gfm webrick`, then `jekyll serve`, and open http://localhost:4000.
+
+A field added to `index.html` also needs adding to `.pages.yml`. Otherwise saving the form removes it from the content file.
 
 After changing `css/site.css` or `js/main.js`, raise the `?v=` number in `index.html` so browsers fetch the new version.
 
-The `CNAME` file holds the domain, so leave it in place.
+The `CNAME` file holds the domain, so leave it in place. The icons in `_includes/icon.html` come mostly from [Simple Icons](https://simpleicons.org) (CC0).

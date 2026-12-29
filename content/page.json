@@ -1,0 +1,70 @@
+{
+  "sections": [
+    {
+      "type": "hero",
+      "heading": "Alex Irvine",
+      "intro": "",
+      "play": "Play it",
+      "buy": "Get it on Bandcamp",
+      "background": "main"
+    },
+    {
+      "type": "banner",
+      "heading": "Safe As Oat Milk",
+      "text": "The new 10-track album, coming in 2027.",
+      "background": "second"
+    },
+    {
+      "type": "music",
+      "heading": "Music",
+      "menu": "Music",
+      "all": "All",
+      "play": "Play",
+      "background": "page"
+    },
+    {
+      "type": "shows",
+      "heading": "Tour dates",
+      "menu": "Tour",
+      "empty": "No dates announced yet.",
+      "tickets": "Tickets",
+      "background": "dark"
+    },
+    {
+      "type": "videos",
+      "heading": "Video",
+      "menu": "Video",
+      "background": "page"
+    },
+    {
+      "type": "links",
+      "tiles": [
+        {
+          "heading": "Watch on YouTube",
+          "text": "@AlexIrvineMusic",
+          "link": "https://www.youtube.com/@AlexIrvineMusic",
+          "icon": "YouTube",
+          "background": "main"
+        },
+        {
+          "heading": "Clips and beats",
+          "text": "@alexirvine_clipsandbeats on Instagram",
+          "link": "https://www.instagram.com/alexirvine_clipsandbeats/",
+          "icon": "Instagram",
+          "background": "light"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "heading": "About",
+      "menu": "About",
+      "text": "Alex Irvine is a songwriter, producer and multi-instrumentalist from Norwich, England.\n\nThe music here also includes releases under the names Mercy Giants and Xarnda.",
+      "photo": "/img/alex-irvine.jpg",
+      "alt": "Alex Irvine",
+      "button": "Email Alex",
+      "link": "xarnda@gmail.com",
+      "background": "page"
+    }
+  ]
+}

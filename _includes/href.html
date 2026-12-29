@@ -1,0 +1,1 @@
+{% assign href = include.to | strip %}{% if href contains "@" %}{% unless href contains "/" or href contains ":" %}{% assign href = href | prepend: "mailto:" %}{% endunless %}{% endif %}{{ href | escape }}
