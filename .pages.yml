@@ -1,0 +1,103 @@
+# Sets up the forms Alex uses at alexirvinemusic.com/admin (Pages CMS).
+# Saving a form there commits to this repository, and GitHub Pages publishes it.
+media:
+  input: img
+  output: /img
+  categories: [image]
+  rename: safe
+  maxsize: 5MB
+
+settings:
+  site:
+    url: https://alexirvinemusic.com
+
+content:
+  - name: shows
+    label: Tour dates
+    type: file
+    path: content/shows.json
+    site: { path: / }
+    fields:
+      - name: shows
+        label: Shows
+        description: Add shows in any order. The site sorts them by date and hides each one the day after it happens.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{date} {venue}" }
+        fields:
+          - { name: date, label: Date, type: date, required: true }
+          - { name: venue, label: Venue, type: string, required: true }
+          - { name: city, label: Town or city, type: string, required: true }
+          - name: tickets
+            label: Ticket link
+            description: Leave empty if there are no tickets to link to.
+            type: string
+            pattern: &link { regex: "^https?://\\S+$", message: "Paste the full address, starting with https://" }
+
+  - name: releases
+    label: Music
+    type: file
+    path: content/releases.json
+    site: { path: / }
+    fields:
+      - name: releases
+        label: Releases
+        description: The first release is the one featured at the top of the site. To add a new one there, use Insert above on the first release.
+        type: object
+        list:
+          min: 1
+          collapsible: { collapsed: true, summary: "{index}. {title}" }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: artist, label: Artist name, description: Used for the filter buttons., type: string, required: true, default: Alex Irvine }
+          - { name: credit, label: Full credit, description: "Only if it differs from the artist name, such as Alex Irvine and Figaro.", type: string }
+          - { name: kind, label: Type, description: "Track, or the number of tracks, such as 10 tracks.", type: string, required: true, default: Track }
+          - { name: year, label: Year, type: number, required: true }
+          - { name: cover, label: Cover art, type: image, required: true, options: { path: img/covers } }
+          - { name: link, label: Bandcamp page, type: string, required: true, pattern: *link }
+          - name: player
+            label: Bandcamp player
+            description: On the Bandcamp page choose Share/Embed, then Embed this, pick any style and paste the whole code here. If this is empty, Play opens the Bandcamp page.
+            type: text
+            pattern: { regex: "(track|album)=\\d+", message: "Paste the whole embed code from Bandcamp" }
+
+  - name: videos
+    label: Videos
+    type: file
+    path: content/videos.json
+    site: { path: / }
+    fields:
+      - name: videos
+        label: Videos
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{title}" }
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - name: link
+            label: YouTube link
+            type: string
+            required: true
+            pattern: { regex: "^https?://\\S*(youtu\\.be/|v=|shorts/|live/|embed/)[\\w-]{11}\\S*$", message: "Paste the video's YouTube address" }
+
+  - name: site
+    label: About, banner and links
+    type: file
+    path: content/site.json
+    site: { path: / }
+    fields:
+      - name: banner
+        label: Red banner
+        description: The announcement under the top of the page. Clear the title to hide it.
+        type: object
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: string }
+      - name: about
+        label: About
+        type: object
+        fields:
+          - { name: text, label: Text, description: Leave an empty line between paragraphs., type: text, required: true }
+          - { name: photo, label: Photo, type: image, required: true }
+      - { name: email, label: Contact email, description: Shown publicly on the site., type: string, required: true, pattern: { regex: "^\\S+@\\S+\\.\\S+$", message: Enter an email address } }
+      - { name: shop, label: Shop link, description: Add the Big Cartel address when the shop opens. A Shop link then appears in the menu and footer., type: string, pattern: *link }
