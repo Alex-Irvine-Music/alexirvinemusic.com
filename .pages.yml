@@ -11,7 +11,129 @@ settings:
   site:
     url: https://alexirvinemusic.com
 
+components:
+  link:
+    type: string
+    description: A full address starting with https://, an email address, or a place on this page such as #tour.
+    pattern: { regex: "^(https?://\\S+|#\\S+|/\\S*|[^\\s@/:]+@[^\\s@]+\\.\\S+)$", message: "Use a full address starting with https://, an email address, or #name for a section" }
+  menu:
+    type: string
+    label: Name in the menu
+    description: Leave empty to keep this section out of the menu. Each section needs its own name.
+  hide:
+    type: boolean
+    label: Hide this section
+  background:
+    type: select
+    label: Background
+    description: Change the colours themselves under Colours and font.
+    options:
+      values:
+        - { value: page, label: Page colour }
+        - { value: main, label: Main colour }
+        - { value: second, label: Second colour }
+        - { value: dark, label: Dark colour }
+        - { value: light, label: Light colour }
+  colours:
+    type: object
+    fields:
+      - { name: background, label: Background, type: color, required: true }
+      - { name: text, label: Text on it, type: color, required: true }
+
 content:
+  - name: page
+    label: Page sections
+    type: file
+    path: content/page.json
+    site: { path: / }
+    fields:
+      - name: sections
+        label: Sections
+        description: The page from top to bottom. Drag to reorder, or add, hide and remove sections. Shows, releases and videos have their own forms.
+        type: block
+        blockKey: type
+        list:
+          min: 1
+          collapsible: { collapsed: true, summary: "{index}. {heading}" }
+        blocks:
+          - name: hero
+            label: Featured release
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: intro, label: Words before the release title, description: "Leave empty to show New track or New release automatically.", type: string }
+              - { name: play, label: Play button, type: string }
+              - { name: buy, label: Bandcamp button, type: string }
+              - { name: menu, component: menu }
+              - { name: background, component: background }
+              - { name: hide, component: hide }
+          - name: banner
+            label: Banner
+            fields:
+              - { name: heading, label: Heading, type: string, required: true }
+              - { name: text, label: Text, type: text }
+              - { name: button, label: Button, description: Needs a link as well., type: string }
+              - { name: link, label: Button link, component: link }
+              - { name: menu, component: menu }
+              - { name: background, component: background }
+              - { name: hide, component: hide }
+          - name: music
+            label: Music
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: all, label: Filter button for everything, type: string }
+              - { name: play, label: Play button on covers, type: string }
+              - { name: menu, component: menu }
+              - { name: background, component: background }
+              - { name: hide, component: hide }
+          - name: shows
+            label: Tour dates
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: empty, label: Text when there are no shows, type: string }
+              - { name: tickets, label: Ticket button, type: string }
+              - { name: menu, component: menu }
+              - { name: background, component: background }
+              - { name: hide, component: hide }
+          - name: videos
+            label: Videos
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: menu, component: menu }
+              - { name: background, component: background }
+              - { name: hide, component: hide }
+          - name: text
+            label: Text and picture
+            fields:
+              - { name: heading, label: Heading, type: string }
+              - { name: text, label: Text, type: rich-text }
+              - { name: photo, label: Picture, type: image }
+              - { name: alt, label: Picture description, description: Read aloud to people who can't see the picture., type: string }
+              - { name: button, label: Button, description: Needs a link as well., type: string }
+              - { name: link, label: Button link, component: link }
+              - { name: menu, component: menu }
+              - { name: background, component: background }
+              - { name: hide, component: hide }
+          - name: links
+            label: Large links
+            fields:
+              - name: tiles
+                label: Links
+                type: object
+                list:
+                  min: 1
+                  collapsible: { collapsed: true, summary: "{heading}" }
+                fields:
+                  - { name: heading, label: Heading, type: string, required: true }
+                  - { name: text, label: Text, type: string }
+                  - { name: link, label: Link, component: link, required: true }
+                  - name: icon
+                    label: Icon
+                    type: select
+                    options: { values: &icons [Bandcamp, YouTube, Instagram, Spotify, Apple Music, SoundCloud, Facebook, TikTok, X, Threads, Bluesky, Twitch, Patreon, Website] }
+                  - { name: background, component: background }
+              - { name: menu, component: menu }
+              - { name: hide, component: hide }
+
   - name: shows
     label: Tour dates
     type: file
@@ -28,11 +150,7 @@ content:
           - { name: date, label: Date, type: date, required: true }
           - { name: venue, label: Venue, type: string, required: true }
           - { name: city, label: Town or city, type: string, required: true }
-          - name: tickets
-            label: Ticket link
-            description: Leave empty if there are no tickets to link to.
-            type: string
-            pattern: &link { regex: "^https?://\\S+$", message: "Paste the full address, starting with https://" }
+          - { name: tickets, label: Ticket link, component: link }
 
   - name: releases
     label: Music
@@ -54,7 +172,7 @@ content:
           - { name: kind, label: Type, description: "Track, or the number of tracks, such as 10 tracks.", type: string, required: true, default: Track }
           - { name: year, label: Year, type: number, required: true }
           - { name: cover, label: Cover art, type: image, required: true, options: { path: img/covers } }
-          - { name: link, label: Bandcamp page, type: string, required: true, pattern: *link }
+          - { name: link, label: Bandcamp page, component: link, required: true }
           - name: player
             label: Bandcamp player
             description: On the Bandcamp page choose Share/Embed, then Embed this, pick any style and paste the whole code here. If this is empty, Play opens the Bandcamp page.
@@ -81,23 +199,58 @@ content:
             pattern: { regex: "^https?://\\S*(youtu\\.be/|v=|shorts/|live/|embed/)[\\w-]{11}\\S*$", message: "Paste the video's YouTube address" }
 
   - name: site
-    label: About, banner and links
+    label: Name, menu and footer
     type: file
     path: content/site.json
     site: { path: / }
     fields:
-      - name: banner
-        label: Red banner
-        description: The announcement under the top of the page. Clear the title to hide it.
+      - { name: name, label: Name at the top left, type: string, required: true }
+      - name: bar
+        label: Bar above the menu
         type: object
         fields:
-          - { name: title, label: Title, type: string }
-          - { name: text, label: Text, type: string }
-      - name: about
-        label: About
+          - { name: text, label: Text, description: "[title] becomes the title of the first release. Clear the text to hide the bar.", type: string }
+          - { name: link, label: Link, component: link, description: Leave empty to link to the first release. }
+      - name: links
+        label: Extra menu links
+        description: Shown in the menu and the footer. For example, add the shop here when it opens.
         type: object
+        list:
+          collapsible: { collapsed: true, summary: "{label}" }
         fields:
-          - { name: text, label: Text, description: Leave an empty line between paragraphs., type: text, required: true }
-          - { name: photo, label: Photo, type: image, required: true }
-      - { name: email, label: Contact email, description: Shown publicly on the site., type: string, required: true, pattern: { regex: "^\\S+@\\S+\\.\\S+$", message: Enter an email address } }
-      - { name: shop, label: Shop link, description: Add the Big Cartel address when the shop opens. A Shop link then appears in the menu and footer., type: string, pattern: *link }
+          - { name: label, label: Name, type: string, required: true }
+          - { name: link, label: Link, component: link, required: true }
+      - name: social
+        label: Social links
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{site}" }
+        fields:
+          - { name: site, label: Site, type: select, required: true, options: { values: *icons } }
+          - { name: link, label: Link, component: link, required: true }
+      - { name: footer, label: Footer text, type: string }
+      - { name: title, label: Title in browser tabs and Google, type: string, required: true }
+      - { name: description, label: Description for Google and shared links, type: text, required: true }
+      - { name: image, label: Picture for shared links, type: image, required: true }
+      - { name: icon, label: Browser tab icon, type: image, required: true }
+
+  - name: design
+    label: Colours and font
+    type: file
+    path: content/design.json
+    site: { path: / }
+    fields:
+      - name: font
+        label: Heading font
+        type: select
+        required: true
+        options:
+          values:
+            - { value: Anton, label: "Anton (tall and heavy)" }
+            - { value: Archivo, label: "Archivo (plain, same as the text)" }
+      - { name: capitals, label: Headings in capitals, type: boolean }
+      - { name: page, label: Page colour, component: colours }
+      - { name: main, label: Main colour, component: colours }
+      - { name: second, label: Second colour, component: colours }
+      - { name: dark, label: Dark colour, component: colours }
+      - { name: light, label: Light colour, component: colours }

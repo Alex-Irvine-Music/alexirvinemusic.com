@@ -1,108 +1,199 @@
+---
+layout: null
+---
+{%- assign s = site.data.site -%}
+{%- assign d = site.data.design -%}
+{%- assign releases = site.data.releases.releases -%}
+{%- assign latest = releases[0] -%}
+{%- assign sections = "" | split: "" -%}
+{%- for section in site.data.page.sections -%}
+  {%- unless section.hide -%}{%- assign sections = sections | push: section -%}{%- endunless -%}
+{%- endfor -%}
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alex Irvine</title>
-  <meta name="description" content="Alex Irvine is a songwriter, producer and multi-instrumentalist from Norwich, England. Listen to releases, watch videos and find tour dates.">
+  <title>{{ s.title | escape }}</title>
+  <meta name="description" content="{{ s.description | strip_newlines | escape }}">
   <link rel="canonical" href="https://alexirvinemusic.com/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Alex Irvine">
-  <meta property="og:description" content="Alex Irvine is a songwriter, producer and multi-instrumentalist from Norwich, England. Listen to releases, watch videos and find tour dates.">
+  <meta property="og:title" content="{{ s.title | escape }}">
+  <meta property="og:description" content="{{ s.description | strip_newlines | escape }}">
   <meta property="og:url" content="https://alexirvinemusic.com/">
-  <meta property="og:image" content="https://alexirvinemusic.com/img/alex-irvine.jpg">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <meta property="og:image" content="https://alexirvinemusic.com{{ s.image | escape }}">
+  <meta name="theme-color" content="{{ d.page.background }}">
+  <link rel="icon" href="{{ s.icon | escape }}">
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=2">
+  <link rel="stylesheet" href="css/site.css?v=3">
+  <style>
+    :root {
+      {% assign names = "page,main,second,dark,light" | split: "," %}{% for name in names %}--{{ name }}: {{ d[name].background }}; --{{ name }}-text: {{ d[name].text }};
+      {% endfor %}--heading: {{ d.font }}; --weight: {% if d.font == "Anton" %}400{% else %}800{% endif %}; --case: {% if d.capitals %}uppercase{% else %}none{% endif %};
+    }
+  </style>
 </head>
-<body>
-  <a class="skip" href="#main">Skip to content</a>
-  <a id="bar" href="https://alexirvine.bandcamp.com/">Listen on Bandcamp</a>
-  <header>
-    <a class="logo" href="#main">Alex Irvine</a>
+<body class="on-page">
+  <a class="skip" href="#content">Skip to content</a>
+  {%- if s.bar.text and s.bar.text != "" %}
+  {%- assign bar_link = s.bar.link | default: latest.link %}
+  <a id="bar" class="on-dark" href="{% include href.html to=bar_link %}">{{ s.bar.text | replace: "[title]", latest.title | escape }}</a>
+  {%- endif %}
+  <header class="on-page">
+    <a class="logo" href="#content">{{ s.name | escape }}</a>
     <nav aria-label="Main">
-      <a href="#music">Music</a>
-      <a href="#tour">Tour</a>
-      <a href="#video">Video</a>
-      <a href="#about">About</a>
-      <a class="shop" hidden>Shop</a>
+      {%- for section in sections %}{% if section.menu and section.menu != "" %}
+      <a href="#{{ section.menu | slugify }}">{{ section.menu | escape }}</a>
+      {%- endif %}{% endfor %}
+      {%- for link in s.links %}
+      <a href="{% include href.html to=link.link %}">{{ link.label | escape }}</a>
+      {%- endfor %}
     </nav>
     <div class="social">
-      <a href="https://alexirvine.bandcamp.com/" aria-label="Bandcamp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M0 18.75 7.44 5.25H24l-7.44 13.5z"/></svg></a>
-      <a href="https://www.youtube.com/@AlexIrvineMusic" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm5.5 4.3v7.4L16 12z"/></svg></a>
-      <a href="https://www.instagram.com/alexirvine_clipsandbeats/" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zm0 2.4A4.6 4.6 0 0 0 2.4 7v10A4.6 4.6 0 0 0 7 21.600h10a4.600 4.600 0 0 0 4.600-4.600V7A4.600 4.600 0 0 0 17 2.400zM12 5.800a6.200 6.200 0 1 1 0 12.400 6.200 6.200 0 0 1 0-12.400zm0 2.400a3.800 3.800 0 1 0 0 7.600 3.800 3.800 0 0 0 0-7.600zM18.400 4.100a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z"/></svg></a>
+      {%- for link in s.social %}
+      <a href="{% include href.html to=link.link %}" aria-label="{{ link.site | escape }}">{% include icon.html name=link.site %}</a>
+      {%- endfor %}
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero">
+  <main id="content">
+    {%- for section in sections %}
+    {%- capture id %}{% if section.menu and section.menu != "" %} id="{{ section.menu | slugify }}"{% endif %}{% endcapture %}
+    {%- capture heading %}{% if section.heading and section.heading != "" %}<h2>{{ section.heading | escape }}</h2>{% endif %}{% endcapture %}
+    {%- capture on %}on-{{ section.background | default: "page" }}{% endcapture %}
+    {%- case section.type %}
+
+    {%- when "hero" %}
+    <section class="hero {{ on }}"{{ id }}>
       <div>
-        <h1>Alex Irvine</h1>
-        <p><span id="latest-kind">New music</span>: <strong id="latest-title">listen on Bandcamp</strong></p>
+        <h1>{{ section.heading | escape }}</h1>
+        {%- if latest.kind == "Track" %}{% assign intro = "New track:" %}{% else %}{% assign intro = "New release:" %}{% endif %}
+        <p>{{ section.intro | default: intro | escape }} <strong>{{ latest.title | escape }}</strong></p>
         <div class="actions">
-          <button class="button solid" id="latest-play" type="button">Play it</button>
-          <a class="button" id="latest-link" href="https://alexirvine.bandcamp.com/">Get it on Bandcamp</a>
+          {%- if section.play and section.play != "" %}
+          <button class="button solid" type="button" data-play="{{ latest.player | escape }}" data-link="{{ latest.link | escape }}" data-title="{{ latest.title | escape }}">{{ section.play | escape }}</button>
+          {%- endif %}
+          {%- if section.buy and section.buy != "" %}
+          <a class="button" href="{% include href.html to=latest.link %}">{{ section.buy | escape }}</a>
+          {%- endif %}
         </div>
       </div>
-      <div class="record"><div class="disc"></div><div id="sleeve"></div></div>
+      <div class="record"><div class="disc"></div><div class="sleeve"><img src="{{ latest.cover | escape }}" alt="Cover of {{ latest.title | escape }}"></div></div>
     </section>
 
-    <section class="next" id="banner" hidden>
-      <h2></h2>
-      <p></p>
-    </section>
-
-    <section id="music">
-      <div class="head">
-        <h2>Music</h2>
-        <div id="filters" role="group" aria-label="Filter releases by artist name"></div>
-      </div>
-      <ul id="releases"></ul>
-      <noscript><p><a href="https://alexirvine.bandcamp.com/">See every release on Bandcamp</a></p></noscript>
-    </section>
-
-    <section class="tour" id="tour">
-      <h2>Tour dates</h2>
-      <p id="no-shows">No dates announced yet.</p>
-      <ul id="shows"></ul>
-    </section>
-
-    <section id="video" hidden>
-      <h2>Video</h2>
-      <div id="videos"></div>
-    </section>
-
-    <section class="watch">
-      <a href="https://www.youtube.com/@AlexIrvineMusic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16a4 4 0 0 1 4 4v8a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4zm5.5 4.3v7.4L16 12z"/></svg><div><h2>Watch on YouTube</h2><p>@AlexIrvineMusic</p></div></a>
-      <a href="https://www.instagram.com/alexirvine_clipsandbeats/"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7 0h10a7 7 0 0 1 7 7v10a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7zm0 2.4A4.6 4.6 0 0 0 2.4 7v10A4.6 4.6 0 0 0 7 21.600h10a4.600 4.600 0 0 0 4.600-4.600V7A4.600 4.600 0 0 0 17 2.400zM12 5.800a6.200 6.200 0 1 1 0 12.400 6.200 6.200 0 0 1 0-12.400zm0 2.400a3.800 3.800 0 1 0 0 7.600 3.800 3.800 0 0 0 0-7.600zM18.400 4.100a1.500 1.500 0 1 1 0 3 1.500 1.500 0 0 1 0-3z"/></svg><div><h2>Clips and beats</h2><p>@alexirvine_clipsandbeats on Instagram</p></div></a>
-    </section>
-
-    <section class="about" id="about">
-      <div class="portrait"><img id="photo" alt="Alex Irvine"></div>
+    {%- when "banner" %}
+    <section class="next {{ on }}"{{ id }}>
+      {{ heading }}
       <div>
-        <h2>About</h2>
-        <div id="about-text"></div>
-        <a class="button" id="email" hidden>Email Alex</a>
+        <p>{{ section.text | escape | newline_to_br }}</p>
+        {%- if section.button and section.button != "" and section.link and section.link != "" %}
+        <a class="button" href="{% include href.html to=section.link %}">{{ section.button | escape }}</a>
+        {%- endif %}
       </div>
     </section>
+
+    {%- when "music" %}
+    <section class="{{ on }}"{{ id }}>
+      <div class="head">
+        {{ heading }}
+        {%- assign artists = releases | map: "artist" | uniq %}
+        {%- if artists.size > 1 %}
+        <div class="filters" role="group" aria-label="Filter releases by artist name">
+          <button type="button" aria-pressed="true">{{ section.all | default: "All" | escape }}</button>
+          {%- for artist in artists %}
+          <button type="button" aria-pressed="false" data-artist="{{ artist | escape }}">{{ artist | escape }}</button>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+      </div>
+      <ul class="releases">
+        {%- for release in releases %}
+        <li data-artist="{{ release.artist | escape }}">
+          <button class="art" type="button" aria-label="Play {{ release.title | escape }}" data-play="{{ release.player | escape }}" data-link="{{ release.link | escape }}" data-title="{{ release.title | escape }}"><img src="{{ release.cover | escape }}" alt="Cover of {{ release.title | escape }}" loading="lazy"><span>{{ section.play | default: "Play" | escape }}</span></button>
+          <h3><a href="{% include href.html to=release.link %}">{{ release.title | escape }}</a></h3>
+          {%- assign credit = release.credit | default: release.artist %}
+          <p>{{ credit | escape }}</p>
+          <p class="quiet">{{ release.kind | escape }}, {{ release.year }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    {%- when "shows" %}
+    <section class="tour {{ on }}"{{ id }}>
+      {{ heading }}
+      {%- assign shows = site.data.shows.shows %}
+      <p class="no-shows"{% if shows.size > 0 %} hidden{% endif %}>{{ section.empty | escape }}</p>
+      {%- if shows.size > 0 %}
+      <ul class="shows">
+        {%- assign shows = shows | sort: "date" %}
+        {%- for show in shows %}
+        <li data-date="{{ show.date }}">
+          <time datetime="{{ show.date }}">{{ show.date | date: "%-d %b %Y" }}</time>
+          <strong>{{ show.venue | escape }}</strong>
+          <span>{{ show.city | escape }}</span>
+          {%- if show.tickets and show.tickets != "" %}
+          <a class="button" href="{% include href.html to=show.tickets %}">{{ section.tickets | default: "Tickets" | escape }}</a>
+          {%- endif %}
+        </li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </section>
+
+    {%- when "videos" %}
+    {%- assign videos = site.data.videos.videos %}
+    {%- if videos.size > 0 %}
+    <section class="videos {{ on }}"{{ id }}>
+      {{ heading }}
+      {%- for video in videos %}
+      <div class="video" data-title="{{ video.title | escape }}"><a href="{% include href.html to=video.link %}">Watch on YouTube</a></div>
+      <h3>{{ video.title | escape }}</h3>
+      {%- endfor %}
+    </section>
+    {%- endif %}
+
+    {%- when "links" %}
+    <section class="watch"{{ id }}>
+      {%- for tile in section.tiles %}
+      <a class="on-{{ tile.background | default: "light" }}" href="{% include href.html to=tile.link %}">{% include icon.html name=tile.icon %}<div><h2>{{ tile.heading | escape }}</h2><p>{{ tile.text | escape }}</p></div></a>
+      {%- endfor %}
+    </section>
+
+    {%- when "text" %}
+    <section class="about {{ on }}"{{ id }}>
+      {%- if section.photo and section.photo != "" %}
+      <div class="portrait"><img src="{{ section.photo | escape }}" alt="{{ section.alt | escape }}" loading="lazy"></div>
+      {%- endif %}
+      <div>
+        {{ heading }}
+        <div class="prose">{{ section.text | markdownify }}</div>
+        {%- if section.button and section.button != "" and section.link and section.link != "" %}
+        <a class="button" href="{% include href.html to=section.link %}">{{ section.button | escape }}</a>
+        {%- endif %}
+      </div>
+    </section>
+    {%- endcase %}
+    {%- endfor %}
   </main>
 
-  <footer>
-    <p>© Alex Irvine</p>
+  <footer class="on-dark">
+    <p>{{ s.footer | escape }}</p>
     <ul>
-      <li><a href="https://alexirvine.bandcamp.com/">Bandcamp</a></li>
-      <li><a href="https://www.youtube.com/@AlexIrvineMusic">YouTube</a></li>
-      <li><a href="https://www.instagram.com/alexirvine_clipsandbeats/">Instagram</a></li>
-      <li><a class="shop" hidden>Shop</a></li>
+      {%- for link in s.social %}
+      <li><a href="{% include href.html to=link.link %}">{{ link.site | escape }}</a></li>
+      {%- endfor %}
+      {%- for link in s.links %}
+      <li><a href="{% include href.html to=link.link %}">{{ link.label | escape }}</a></li>
+      {%- endfor %}
     </ul>
   </footer>
 
-  <div id="player" role="region" aria-label="Music player" hidden>
-    <div id="frame"></div>
-    <button id="close" type="button">Close</button>
+  <div class="player on-page" role="region" aria-label="Music player" hidden>
+    <div class="frame"></div>
+    <button class="close" type="button">Close</button>
   </div>
 
-  <script src="js/main.js?v=2" type="module"></script>
+  <script src="js/main.js?v=3" type="module"></script>
 </body>
 </html>

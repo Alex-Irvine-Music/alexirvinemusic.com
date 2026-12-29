@@ -1,0 +1,24 @@
+{
+  "font": "Anton",
+  "capitals": true,
+  "page": {
+    "background": "#FFFFFF",
+    "text": "#111111"
+  },
+  "main": {
+    "background": "#FFD012",
+    "text": "#111111"
+  },
+  "second": {
+    "background": "#E4371B",
+    "text": "#FFFFFF"
+  },
+  "dark": {
+    "background": "#111111",
+    "text": "#FFFFFF"
+  },
+  "light": {
+    "background": "#E9E9E6",
+    "text": "#111111"
+  }
+}
