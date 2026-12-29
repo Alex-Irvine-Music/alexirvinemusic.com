@@ -19,6 +19,16 @@ The forms run on [Pages CMS](https://pagescms.org), which saves to the JSON file
 
 People log in with an emailed code. To add or remove someone, open the project in Pages CMS with a GitHub account that can write to this repository and choose **Collaborators**.
 
+## Bandcamp releases
+
+Every three hours, `.github/workflows/bandcamp.yml` checks [Alex's Bandcamp](https://alexirvine.bandcamp.com/music) and publishes what changed:
+
+- A new release goes to the top of the music section, so it also becomes the featured one. Pre-orders wait until their release date.
+- A changed title, cover or link is copied, unless that field was edited on the site.
+- Nothing is removed. A release deleted from the site stays deleted, and one taken off Bandcamp has to be deleted by hand.
+
+`content/bandcamp-seen.json` is the update's memory, so don't edit it. To check Bandcamp right away, open the **Bandcamp releases** workflow in the Actions tab and choose **Run workflow**.
+
 ## Working on the code
 
 GitHub Pages builds the site with Jekyll 3.10, which fills `index.html` from the files in `content`. To preview it, run `gem install jekyll:3.10.0 kramdown-parser-gfm webrick`, then `jekyll serve`, and open http://localhost:4000.
