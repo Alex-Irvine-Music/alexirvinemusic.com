@@ -1,3 +1,10 @@
 {
-  "shows": []
+  "shows": [
+    {
+      "date": "2027-01-22",
+      "venue": "Norwich Art Center",
+      "city": "Norwich",
+      "tickets": "https://dice.fm/event/6ae8742e113d0f0001bf9ccf"
+    }
+  ]
 }
