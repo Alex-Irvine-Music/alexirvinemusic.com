@@ -1,6 +1,11 @@
 <li data-date="{{ include.show.date }}">
           <time datetime="{{ include.show.date }}">{{ include.show.date | date: "%-d %b %Y" }}</time>
-          <strong>{{ include.show.venue | escape }}</strong>
+          <div>
+            <strong>{{ include.show.venue | escape }}</strong>
+            {%- if include.show.note and include.show.note != "" %}
+            <small>{{ include.show.note | escape }}</small>
+            {%- endif %}
+          </div>
           <span>{{ include.show.city | escape }}</span>
           {%- if include.tickets and include.show.tickets and include.show.tickets != "" %}
           <a class="button" href="{% include href.html to=include.show.tickets %}">{{ include.tickets | escape }}</a>
