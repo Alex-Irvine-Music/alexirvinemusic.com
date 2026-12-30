@@ -156,6 +156,7 @@ content:
           - { name: date, label: Date, type: date, required: true }
           - { name: venue, label: Venue, type: string, required: true }
           - { name: city, label: Town or city, type: string, required: true }
+          - { name: note, label: Line under the venue, description: "Optional, such as Supporting Laetitia Sadier.", type: string }
           - { name: tickets, label: Ticket link, component: link }
 
   - name: releases
