@@ -32,22 +32,18 @@ $$(".filters").forEach((group) => {
   }));
 });
 
-// Move shows that have happened since the site was last built to the previous shows
+// Move shows that have happened since the site was last built to the past gigs
 const now = new Date();
 const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
-$$(".tour").forEach((section) => {
-  const find = (selector) => section.querySelector(selector);
-  $$(".upcoming li", section).forEach((li) => {
-    if (li.dataset.date >= today) return;
-    li.querySelector(".button")?.remove();
-    find(".past").prepend(li);
-  });
-  const upcoming = Boolean(find(".upcoming li"));
-  const past = Boolean(find(".past li"));
-  find(".no-shows").hidden = upcoming;
-  find(".upcoming-heading").hidden = !(upcoming && past);
-  find(".past-heading").hidden = !past;
+$$(".upcoming li").forEach((li) => {
+  if (li.dataset.date >= today) return;
+  li.querySelector(".button")?.remove();
+  const past = $(".past");
+  if (past) past.prepend(li);
+  else li.remove();
 });
+$$(".tour").forEach((section) => { section.querySelector(".no-shows").hidden = Boolean(section.querySelector(".upcoming li")); });
+$$(".past-gigs").forEach((section) => { section.hidden = !section.querySelector("li"); });
 
 // Swap each YouTube link for its player
 $$(".video").forEach((box) => {

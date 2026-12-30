@@ -9,6 +9,16 @@ layout: null
 {%- for section in site.data.page.sections -%}
   {%- unless section.hide -%}{%- assign sections = sections | push: section -%}{%- endunless -%}
 {%- endfor -%}
+{%- comment %} Shows are sorted into past and upcoming when the site is built. js/main.js moves shows that have passed since. {% endcomment -%}
+{%- assign today = site.time | date: "%Y-%m-%d" -%}
+{%- assign upcoming = "" | split: "" -%}
+{%- assign past = "" | split: "" -%}
+{%- if site.data.shows.shows.size > 0 -%}
+  {%- assign shows = site.data.shows.shows | sort: "date" -%}
+  {%- for show in shows -%}
+    {%- if show.date < today -%}{%- assign past = past | unshift: show -%}{%- else -%}{%- assign upcoming = upcoming | push: show -%}{%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
@@ -25,7 +35,7 @@ layout: null
   <meta name="theme-color" content="{{ d.page.background }}">
   <link rel="icon" href="{{ s.icon | escape }}">
   <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=4">
+  <link rel="stylesheet" href="css/site.css?v=5">
   <style>
     :root {
       {% assign names = "page,main,second,dark,light" | split: "," %}{% for name in names %}--{{ name }}: {{ d[name].background }}; --{{ name }}-text: {{ d[name].text }};
@@ -119,31 +129,24 @@ layout: null
       </ul>
     </section>
 
+    {%- when "past" %}
+    <section class="past-gigs {{ on }}" id="past-gigs"{% if past.size == 0 %} hidden{% endif %}>
+      {{ heading }}
+      <ul class="shows past">
+        {%- for show in past %}
+        {% include show.html show=show %}
+        {%- endfor %}
+      </ul>
+    </section>
+
     {%- when "shows" %}
     <section class="tour {{ on }}"{{ id }}>
       {{ heading }}
-      {%- comment %} Sorted into past and upcoming when the site is built. js/main.js moves shows that have passed since. {% endcomment %}
-      {%- assign today = site.time | date: "%Y-%m-%d" %}
       {%- assign tickets = section.tickets | default: "Tickets" %}
-      {%- assign upcoming = "" | split: "" %}
-      {%- assign past = "" | split: "" %}
-      {%- if site.data.shows.shows.size > 0 %}
-      {%- assign shows = site.data.shows.shows | sort: "date" %}
-      {%- for show in shows %}
-        {%- if show.date < today %}{% assign past = past | unshift: show %}{% else %}{% assign upcoming = upcoming | push: show %}{% endif %}
-      {%- endfor %}
-      {%- endif %}
-      <h3 class="upcoming-heading"{% if past.size == 0 or upcoming.size == 0 %} hidden{% endif %}>{{ section.upcoming | default: "Upcoming" | escape }}</h3>
       <p class="no-shows"{% if upcoming.size > 0 %} hidden{% endif %}>{{ section.empty | escape }}</p>
       <ul class="shows upcoming">
         {%- for show in upcoming %}
         {% include show.html show=show tickets=tickets %}
-        {%- endfor %}
-      </ul>
-      <h3 class="past-heading"{% if past.size == 0 %} hidden{% endif %}>{{ section.previous | default: "Previous" | escape }}</h3>
-      <ul class="shows past">
-        {%- for show in past %}
-        {% include show.html show=show %}
         {%- endfor %}
       </ul>
     </section>
@@ -201,6 +204,6 @@ layout: null
     <button class="close" type="button">Close</button>
   </div>
 
-  <script src="js/main.js?v=4" type="module"></script>
+  <script src="js/main.js?v=5" type="module"></script>
 </body>
 </html>

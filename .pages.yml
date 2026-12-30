@@ -85,14 +85,18 @@ content:
               - { name: menu, component: menu }
               - { name: background, component: background }
               - { name: hide, component: hide }
+          - name: past
+            label: Past gigs
+            fields:
+              - { name: heading, label: Heading, description: "The gigs come from the Tour dates and past gigs form. This section stays hidden until there is one.", type: string }
+              - { name: background, component: background }
+              - { name: hide, component: hide }
           - name: shows
             label: Tour dates
             fields:
               - { name: heading, label: Heading, type: string }
               - { name: empty, label: Text when there are no upcoming shows, type: string }
               - { name: tickets, label: Ticket button, type: string }
-              - { name: upcoming, label: Heading for upcoming shows, description: Shown only when there are previous shows as well., type: string }
-              - { name: previous, label: Heading for previous shows, type: string }
               - { name: menu, component: menu }
               - { name: background, component: background }
               - { name: hide, component: hide }
@@ -137,14 +141,14 @@ content:
               - { name: hide, component: hide }
 
   - name: shows
-    label: Tour dates
+    label: Tour dates and past gigs
     type: file
     path: content/shows.json
     site: { path: / }
     fields:
       - name: shows
         label: Shows
-        description: Add upcoming and previous shows here, in any order. The site sorts them by date, and each show moves to Previous by itself the day after it happens.
+        description: Add upcoming shows and past gigs here, in any order. The site sorts them by date, and each show moves to Past gigs by itself the day after it happens.
         type: object
         list:
           collapsible: { collapsed: true, summary: "{date} {venue}" }

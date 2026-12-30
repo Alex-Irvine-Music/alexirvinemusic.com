@@ -23,13 +23,16 @@
       "background": "page"
     },
     {
+      "type": "past",
+      "heading": "Past gigs",
+      "background": "light"
+    },
+    {
       "type": "shows",
       "heading": "Tour dates",
       "menu": "Tour",
       "empty": "No dates announced yet.",
       "tickets": "Tickets",
-      "upcoming": "Upcoming",
-      "previous": "Previous",
       "background": "dark"
     },
     {
