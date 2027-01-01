@@ -29,6 +29,14 @@ Every three hours, `.github/workflows/bandcamp.yml` checks [Alex's Bandcamp](htt
 
 `content/bandcamp-seen.json` is the update's memory, so don't edit it. To check Bandcamp right away, open the **Bandcamp releases** workflow in the Actions tab and choose **Run workflow**.
 
+## Analytics
+
+[GoatCounter](https://www.goatcounter.com) counts visits without cookies. It also counts presses of Play and clicks on ticket, email and outside links, which show up in its dashboard as events named `Play: …`, `Tickets: …`, `Email` and `Link: …`. Plays inside the YouTube and Bandcamp players can't be counted.
+
+The account's code is `goatcounter` in `_config.yml`. With no code, nothing is counted.
+
+To leave out your own visits, open [alexirvinemusic.com/#toggle-goatcounter](https://alexirvinemusic.com/#toggle-goatcounter) once in each browser you use.
+
 ## Working on the code
 
 GitHub Pages builds the site with Jekyll 3.10, which fills `index.html` from the files in `content`. To preview it, run `gem install jekyll:3.10.0 kramdown-parser-gfm webrick`, then `jekyll serve`, and open http://localhost:4000.
