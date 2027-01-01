@@ -2,4 +2,4 @@
 data_dir: content
 exclude: [README.md, Gemfile, Gemfile.lock]
 # The site's GoatCounter code: the "example" in example.goatcounter.com. Leave it empty to turn analytics off.
-goatcounter: ""
+goatcounter: kaanibrahim99
