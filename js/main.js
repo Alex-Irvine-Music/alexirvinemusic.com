@@ -58,21 +58,3 @@ $$(".video").forEach((box) => {
     src: `https://www.youtube-nocookie.com/embed/${id}`,
   }));
 });
-
-// Count plays and clicks on links that leave the site. Page views are counted by GoatCounter's own script.
-function clickName(element) {
-  if (element.dataset.play !== undefined) return `Play: ${element.dataset.title}`;
-  if (element.protocol === "mailto:") return "Email";
-  if (!element.protocol.startsWith("http") || element.host === location.host) return null;
-  const show = element.closest(".shows li");
-  if (show) return `Tickets: ${show.querySelector("strong").textContent}, ${show.dataset.date}`;
-  return `Link: ${element.host.replace(/^www\./, "")}${element.pathname.replace(/\/$/, "")}`;
-}
-function countClick(event) {
-  if (event.type === "auxclick" && event.button !== 1) return;
-  const element = event.target.closest("a[href], [data-play]");
-  const name = element && clickName(element);
-  if (name) window.goatcounter?.count?.({ path: name, title: name, event: true });
-}
-document.addEventListener("click", countClick);
-document.addEventListener("auxclick", countClick);
